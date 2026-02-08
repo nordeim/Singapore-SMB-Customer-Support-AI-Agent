@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   SG SUPPORT AGENT — Design System
+   Aesthetic: "The Instrument" — Precision meets editorial clarity
+   Radius: 2px strict. No soft corners.
+   Typography: Manrope (authority) / Inter (legibility) / JetBrains Mono (data)
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --color-trust-green: hsl(142, 71%, 45%);
+  --color-trust-amber: hsl(38, 92%, 50%);
+  --color-trust-red: hsl(0, 84%, 60%);
+  --color-accent: hsl(168, 76%, 42%);
+  --color-accent-dim: hsl(168, 50%, 28%);
+  --color-surface-primary: hsl(240, 10%, 3.9%);
+  --color-surface-secondary: hsl(240, 5.9%, 10%);
+  --color-surface-elevated: hsl(240, 3.7%, 15.9%);
+}
+
+/* ── Base Reset ─────────────────────────────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(240, 3.7%, 20%) transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: hsl(240, 10%, 3.9%);
+  color: hsl(240, 5%, 96.1%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: hsl(168, 76%, 42%, 0.25);
+  color: white;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(240, 3.7%, 20%); border-radius: 1px; }
+
+/* ── Grid Pattern Background ────────────────────────────────── */
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Custom Animations ──────────────────────────────────────── */
+
+@keyframes scan-beam {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(400%); opacity: 0; }
+}
+.animate-scan-beam {
+  animation: scan-beam 2.4s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+@keyframes progress-bar {
+  0% { width: 0%; }
+  40% { width: 55%; }
+  70% { width: 80%; }
+  100% { width: 100%; }
+}
+.animate-progress-bar {
+  animation: progress-bar 2.8s ease-in-out infinite;
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up-fade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-precise {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.animate-pulse-precise {
+  animation: pulse-precise 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(168 76% 42% / 0.05) 0%,
+    hsl(168 76% 42% / 0.15) 50%,
+    hsl(168 76% 42% / 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes spine-pulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.4; }
+}
+.animate-spine-pulse {
+  animation: spine-pulse 3s ease-in-out infinite;
+}
+
+/* ── Utility Classes ────────────────────────────────────────── */
+
+.font-manrope { font-family: 'Manrope', system-ui, sans-serif; }
+.font-jetbrains { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+.radius-system { border-radius: 2px; }
+
+.text-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.border-instrument {
+  border-color: hsl(240, 3.7%, 15.9%);
+}
+
+/* Override all rounded utilities to 2px for discipline */
+.rounded-sm { border-radius: 2px !important; }
